@@ -16,12 +16,17 @@ async function getCollection() {
 
 // 링크별 클릭 수 조회
 export async function GET() {
-  const col = await getCollection();
-  if (!col) return NextResponse.json({ enabled: false, counts: {} });
+  try {
+    const col = await getCollection();
+    if (!col) return NextResponse.json({ enabled: false, counts: {} });
 
-  const docs = await col.find().toArray();
-  const counts = Object.fromEntries(docs.map((d) => [d._id, d.count]));
-  return NextResponse.json({ enabled: true, counts });
+    const docs = await col.find().toArray();
+    const counts = Object.fromEntries(docs.map((d) => [d._id, d.count]));
+    return NextResponse.json({ enabled: true, counts });
+  } catch (err) {
+    console.error("[clicks] 조회 실패", err);
+    return NextResponse.json({ error: "db error" }, { status: 500 });
+  }
 }
 
 // 링크 클릭 1회 기록: { "id": "github" }
@@ -32,9 +37,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid link id" }, { status: 400 });
   }
 
-  const col = await getCollection();
-  if (!col) return NextResponse.json({ enabled: false });
+  try {
+    const col = await getCollection();
+    if (!col) return NextResponse.json({ enabled: false });
 
-  await col.updateOne({ _id: id }, { $inc: { count: 1 } }, { upsert: true });
-  return NextResponse.json({ enabled: true });
+    await col.updateOne({ _id: id }, { $inc: { count: 1 } }, { upsert: true });
+    return NextResponse.json({ enabled: true });
+  } catch (err) {
+    console.error("[clicks] 기록 실패", err);
+    return NextResponse.json({ error: "db error" }, { status: 500 });
+  }
 }

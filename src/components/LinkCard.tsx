@@ -2,8 +2,15 @@
 
 import type { LinkItem } from "@/data/profile";
 
-export default function LinkCard({ link }: { link: LinkItem }) {
+type Props = {
+  link: LinkItem;
+  count: number;
+  onClicked?: () => void;
+};
+
+export default function LinkCard({ link, count, onClicked }: Props) {
   const handleClick = () => {
+    onClicked?.();
     // 페이지를 떠나도 전송되도록 sendBeacon 사용
     const payload = JSON.stringify({ id: link.id });
     const blob = new Blob([payload], { type: "application/json" });
@@ -26,6 +33,9 @@ export default function LinkCard({ link }: { link: LinkItem }) {
         </span>
       )}
       {link.title}
+      <span className="absolute right-5 text-xs font-medium tabular-nums text-stone-400 dark:text-stone-500">
+        {count.toLocaleString("ko-KR")}회
+      </span>
     </a>
   );
 }

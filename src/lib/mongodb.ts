@@ -12,7 +12,11 @@ declare global {
 export function getMongoClient(): Promise<MongoClient> | null {
   if (!uri) return null;
   if (!global._mongoClientPromise) {
-    global._mongoClientPromise = new MongoClient(uri).connect();
+    global._mongoClientPromise = new MongoClient(uri).connect().catch((err) => {
+      // 연결 실패를 캐시하지 않아 다음 요청에서 다시 시도
+      global._mongoClientPromise = undefined;
+      throw err;
+    });
   }
   return global._mongoClientPromise;
 }
