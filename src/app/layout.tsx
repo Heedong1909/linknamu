@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import { profile } from "@/data/profile";
-
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
 
 export const metadata: Metadata = {
   title: `${profile.name} | 링크나무`,
@@ -26,10 +19,14 @@ export default function RootLayout({
     <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Pretendard (한글 지원 산세리프) — 필요한 글자만 내려받는 dynamic subset */}
+        <link
+          rel="stylesheet"
+          crossOrigin="anonymous"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
       </head>
-      <body
-        className={`${geistSans.variable} antialiased bg-gray-50 text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100`}
-      >
+      <body className="antialiased text-stone-800 dark:text-stone-100">
         {children}
       </body>
     </html>

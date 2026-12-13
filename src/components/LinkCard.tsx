@@ -18,8 +18,13 @@ export default function LinkCard({ link }: { link: LinkItem }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className="block w-full rounded-2xl border border-gray-200 bg-white px-5 py-4 text-center font-medium shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 dark:border-gray-800 dark:bg-gray-900"
+      className="relative flex w-full items-center justify-center rounded-3xl border border-white/70 bg-white/45 px-14 py-[1.125rem] text-[0.975rem] font-semibold tracking-tight shadow-[0_8px_28px_-14px_rgba(150,80,40,0.35)] backdrop-blur-xl transition duration-300 ease-out hover:-translate-y-px hover:bg-white/65 hover:shadow-[0_12px_32px_-14px_rgba(150,80,40,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 active:translate-y-0 dark:border-white/10 dark:bg-white/[0.06] dark:shadow-[0_8px_28px_-14px_rgba(0,0,0,0.6)] dark:hover:bg-white/10"
     >
+      {link.emoji && (
+        <span aria-hidden="true" className="absolute left-5 text-xl">
+          {link.emoji}
+        </span>
+      )}
       {link.title}
     </a>
   );
